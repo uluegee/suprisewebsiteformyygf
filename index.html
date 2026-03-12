@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>For You, My Love 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #2B1B3A 0%, #1A1B3A 50%, #3B1B3A 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(236, 72, 153, 0.3);
+            font-size: 24px;
+            animation: floatAround 15s linear infinite;
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            animation: glowPulse 3s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 30px 60px -15px rgba(236, 72, 153, 0.5); }
+            50% { box-shadow: 0 40px 70px -10px rgba(139, 92, 246, 0.7); }
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #FEE9F0, #F3E8FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(24px, 4vw, 36px);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .giant-heart {
+            font-size: clamp(100px, 20vw, 200px);
+            cursor: pointer;
+            animation: giantHeartbeat 2s infinite;
+            display: inline-block;
+            filter: drop-shadow(0 20px 30px #EC4899);
+            transition: all 0.3s;
+            margin: 30px 0;
+        }
+
+        .giant-heart:active {
+            transform: scale(1.2);
+        }
+
+        @keyframes giantHeartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.05); }
+            40% { transform: scale(1); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #EC4899;
+        }
+
+        .stat-number {
+            font-size: clamp(40px, 8vw, 70px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #EC4899;
+        }
+
+        .stat-label {
+            font-size: clamp(18px, 3vw, 24px);
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-small {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 10px;
+        }
+
+        .love-letter-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 60px;
+            padding: 80px 60px;
+            margin: 60px 0;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid white;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 6vw, 60px);
+            color: #2B1B3A;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, #8B5CF6, #EC4899);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .love-letter {
+            font-size: clamp(18px, 3vw, 24px);
+            line-height: 1.8;
+            color: #374151;
+            columns: 2;
+            column-gap: 60px;
+            text-align: justify;
+        }
+
+        .love-letter p {
+            margin-bottom: 30px;
+            break-inside: avoid;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(236, 72, 153, 0.3);
+        }
+
+        .memory-date {
+            font-size: 24px;
+            color: #EC4899;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .memory-title {
+            font-size: 32px;
+            color: #2B1B3A;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .memory-description {
+            font-size: 18px;
+            color: #4B5563;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .gallery-section {
+            margin: 80px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 45px rgba(236, 72, 153, 0.4);
+        }
+
+        .gallery-item::after {
+            content: "🔍 Click to open";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(236, 72, 153, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #8B5CF6, #EC4899);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            gap: 15px;
+        }
+
+        .gallery-label {
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        .bucket-list {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 60px;
+            padding: 60px;
+            margin: 60px 0;
+        }
+
+        .bucket-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .bucket-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 22px;
+            color: #374151;
+            padding: 15px;
+            border-bottom: 2px solid #FEE9F0;
+        }
+
+        .bucket-check {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #EC4899;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .bucket-check.checked {
+            background: #EC4899;
+            border-color: #EC4899;
+        }
+
+        .bucket-check.checked:after {
+            content: '✓';
+            color: white;
+        }
+
+        .love-calculator {
+            background: linear-gradient(145deg, #8B5CF6, #EC4899);
+            border-radius: 60px;
+            padding: 60px;
+            margin: 60px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .love-percentage {
+            font-size: 120px;
+            font-weight: 800;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            margin: 30px 0;
+        }
+
+        .love-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .love-fill {
+            height: 100%;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            animation: fillLove 2s ease-out;
+        }
+
+        @keyframes fillLove {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .message-wall {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .message-note {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            transform: rotate(0deg);
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-note:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .message-note:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .message-note:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .reveal-button {
+            background: white;
+            color: #2B1B3A;
+            border: none;
+            padding: 30px 60px;
+            font-size: 36px;
+            font-weight: 800;
+            border-radius: 100px;
+            cursor: pointer;
+            margin: 40px auto;
+            display: block;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 4px solid #EC4899;
+        }
+
+        .reveal-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px #EC4899;
+            background: #EC4899;
+            color: white;
+        }
+
+        .hidden-surprise {
+            display: none;
+            margin: 60px 0;
+        }
+
+        .hidden-surprise.show {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .surprise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .surprise-card {
+            background: white;
+            border-radius: 50px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .surprise-emoji {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+
+        .surprise-title {
+            font-size: 36px;
+            color: #2B1B3A;
+            margin-bottom: 20px;
+        }
+
+        .surprise-text {
+            font-size: 22px;
+            color: #4B5563;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 80px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 60px;
+            margin-top: 60px;
+            color: white;
+            font-size: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-heart {
+            font-size: 60px;
+            animation: heartbeat 1.5s infinite;
+            margin: 30px 0;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            animation: lightboxFade 0.3s;
+        }
+
+        @keyframes lightboxFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.5);
+            border: 4px solid white;
+            animation: zoom 0.3s;
+        }
+
+        @keyframes zoom {
+            from { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: 0 0 20px #EC4899;
+            z-index: 10000;
+        }
+
+        .close-lightbox:hover {
+            color: #EC4899;
+            transform: scale(1.2);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            font-weight: 600;
+            text-shadow: 0 0 10px #EC4899;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-prev, .lightbox-next {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            padding: 15px 25px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: #EC4899;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .message-wall {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .love-letter {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 20px 10px;
+            }
+            
+            .hero-section {
+                padding: 40px 20px;
+            }
+            
+            .love-letter-section {
+                padding: 40px 20px;
+            }
+            
+            .bucket-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .message-wall {
+                grid-template-columns: 1fr;
+            }
+            
+            .surprise-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .reveal-button {
+                font-size: 24px;
+                padding: 20px 40px;
+            }
+
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 70%;
+            }
+            
+            .close-lightbox {
+                font-size: 40px;
+                top: 10px;
+                right: 20px;
+            }
+            
+            .lightbox-caption {
+                font-size: 18px;
+                bottom: 15px;
+            }
+            
+            .lightbox-prev, .lightbox-next {
+                font-size: 30px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">My Beautiful Wife</h1>
+            <h2 class="hero-subtitle">The Love of My Life 💕</h2>
+            
+            <div class="giant-heart" onclick="createHeartExplosion()">❤️</div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="daysTogether">0</div>
+                    <div class="stat-label">Days Together</div>
+                    <div class="stat-small">Since Jan 24, 2026</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="hoursTogether">0</div>
+                    <div class="stat-label">Hours of Love</div>
+                    <div class="stat-small">And counting...</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="smilesCount">∞</div>
+                    <div class="stat-label">Smiles Shared</div>
+                    <div class="stat-small">Too many to count</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="loveLevel">100%</div>
+                    <div class="stat-label">Love Level</div>
+                    <div class="stat-small">Maximum forever</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Letter Section -->
+        <div class="love-letter-section">
+            <h2 class="section-title">My Love Letter to You</h2>
+            <div class="love-letter">
+                <p>My dearest love,</p>
+                <p>From the moment we met on January 24, 2026, my life changed forever. Every day since then has been more beautiful than the last, and that's all because of you. You came into my life like a sunrise, bringing light and warmth to every corner of my world.</p>
+                <p>I remember the first time I saw your smile - it was like the universe had been waiting to show me something perfect. And then you spoke, and your voice became my favorite sound. Now, your laughter is the music I want to hear for the rest of my life.</p>
+                <p>You've shown me what love really means. It's in the way you hold my hand when I'm nervous, the way you remember the little things, the way you look at me like I'm the only person in the world. It's in the late-night conversations, the silly arguments we laugh about later, and the comfortable silences where we don't need words.</p>
+                <p>Every moment with you feels like a gift. Whether we're going on adventures or just staying in, watching movies and eating snacks - everything is better because you're there. You've made me a better person, and I'm so grateful for every single day I get to spend with you.</p>
+                <p>I promise to always be there for you, to support you, to make you laugh, and to love you with everything I have. You deserve the world, and I'll spend the rest of my life trying to give it to you.</p>
+                <p>Forever yours,<br>Your Love ❤️</p>
+            </div>
+        </div>
+
+        <!-- Memory Timeline -->
+        <h2 class="section-title">Our Beautiful Memories</h2>
+        <div class="timeline">
+            <div class="memory-card">
+                <div class="memory-date">January 24, 2026</div>
+                <div class="memory-title">The Day We Met</div>
+                <div class="memory-description">The day everything changed. The day I found my person, my best friend, my love. The beginning of our forever.</div>
+                <div class="memory-emoji">💑</div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-date">Our First Date</div>
+                <div class="memory-title">Perfect day in Landquart</div>
+                <div class="memory-description">Nervous laughs, stolen glances, and the feeling that I'd known you my whole life. The start of something beautiful.</div>
+                <div class="memory-emoji">🌙</div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-date">First "I Love You"</div>
+                <div class="memory-title">Three Little Words</div>
+                <div class="memory-description">The moment my heart couldn't hold it anymore. Three words that changed everything and meant everything.</div>
+                <div class="memory-emoji">💕</div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-date">Every Day Since</div>
+                <div class="memory-title">Building Forever</div>
+                <div class="memory-description">Each day with you is a new favorite memory. Growing together, learning together, loving together.</div>
+                <div class="memory-emoji">✨</div>
+            </div>
+        </div>
+
+        <!-- Photo Gallery with your images -->
+       <!-- Photo Gallery with your images - NEUE ZUORDNUNG -->
+<div class="gallery-section">
+    <h2 class="section-title">Our Photo Gallery</h2>
+    <p style="text-align: center; color: white; font-size: 20px; margin-bottom: 30px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 50px;">
+        💖 Click on any picture to see it full size! 💖
+    </p>
+    <div class="gallery-grid">
+        <!-- First Photo - image.jpg (oben links) -->
+        <div class="gallery-item" onclick="openImage('image.jpg', 'Our First Photo Together')">
+            <div class="gallery-placeholder">
+                <span>📸</span>
+                <span class="gallery-label">First Photo</span>
+            </div>
+        </div>
+        <!-- Cute Selfie - image (4).jpg (oben rechts) -->
+        <div class="gallery-item" onclick="openImage('image (4).jpg', 'Cute Selfie')">
+            <div class="gallery-placeholder">
+                <span>🤳</span>
+                <span class="gallery-label">Our Selfies</span>
+            </div>
+        </div>
+        
+        <!-- Romantic Times - image (2).jpg (zweite Reihe links) -->
+        <div class="gallery-item" onclick="openImage('image (2).jpg', 'Romantic Times')">
+            <div class="gallery-placeholder">
+                <span>💑</span>
+                <span class="gallery-label">Romantic Times</span>
+            </div>
+        </div>
+        
+        <!-- Date Night - image (3).jpg (zweite Reihe rechts) -->
+        <div class="gallery-item" onclick="openImage('image (3).jpg', 'Date Night')">
+            <div class="gallery-placeholder">
+                <span>🌃</span>
+                <span class="gallery-label">Date Nights</span>
+            </div>
+        </div>
+        
+        <!-- Funny Moments - image (4).jpg (dritte Reihe links) -->
+        <div class="gallery-item" onclick="openImage('image (1).jpg', 'Funny Moments')">
+            <div class="gallery-placeholder">
+                <span>😄</span>
+                <span class="gallery-label">Funny Moments</span>
+            </div>
+        </div>
+        
+        
+
+</div>
+
+        <!-- Bucket List -->
+        <div class="bucket-list">
+            <h2 class="section-title">Our Dream Bucket List</h2>
+            <div class="bucket-items">
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Travel to Angola together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Watch the sunset on a beach</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Learn to cook together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Move together to Basel</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>See the Northern Lights</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Take a salsa dance class together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Write letters to our future selves</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Celebrate New Year's together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Becoming parents
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-check" onclick="toggleCheck(this)"></div>
+                    <span>Build our dream home together</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Calculator -->
+        <div class="love-calculator">
+            <h2 style="font-size: 48px; margin-bottom: 30px;">Love Level Calculator</h2>
+            <div class="love-percentage">100%</div>
+            <div class="love-bar">
+                <div class="love-fill"></div>
+            </div>
+            <p style="font-size: 28px; margin-top: 30px;">Maximum love. Off the charts. Forever and always.</p>
+        </div>
+
+        <!-- Message Wall -->
+        <h2 class="section-title">Little Love Notes</h2>
+        <div class="message-wall">
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">💌</p>
+                <p style="font-size: 20px;">You make my heart smile every single day.</p>
+            </div>
+            
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">💕</p>
+                <p style="font-size: 20px;">I fall in love with you more every day.</p>
+            </div>
+            
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">✨</p>
+                <p style="font-size: 20px;">You're the best thing that ever happened to me.</p>
+            </div>
+            
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">🌟</p>
+                <p style="font-size: 20px;">Thank you for being you, perfect in every way.</p>
+            </div>
+            
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">💖</p>
+                <p style="font-size: 20px;">My life is better because you're in it.</p>
+            </div>
+            
+            <div class="message-note">
+                <p style="font-size: 24px; margin-bottom: 20px;">💫</p>
+                <p style="font-size: 20px;">You're my favorite thought every day.</p>
+            </div>
+        </div>
+
+        <!-- Surprise Button -->
+        <button class="reveal-button" onclick="revealFinalSurprise()">
+            💝 Click for Your Final Surprise 💝
+        </button>
+
+        <!-- Hidden Surprise Section -->
+        <div class="hidden-surprise" id="finalSurprise">
+            <div class="surprise-grid">
+                <div class="surprise-card">
+                    <div class="surprise-emoji">🎁</div>
+                    <div class="surprise-title">A Special Message</div>
+                    <div class="surprise-text">
+                        You are the most amazing person I've ever met. 
+                        Every moment with you is precious, and I can't wait 
+                        to spend the rest of my life making you happy.
+                    </div>
+                </div>
+                
+                <div class="surprise-card">
+                    <div class="surprise-emoji">💎</div>
+                    <div class="surprise-title">My Promise</div>
+                    <div class="surprise-text">
+                        I promise to always love you, support you, 
+                        and stand by you. Through good times and bad, 
+                        I'll always be here, holding your hand.
+                    </div>
+                </div>
+                
+                <div class="surprise-card">
+                    <div class="surprise-emoji">🌹</div>
+                    <div class="surprise-title">You Are My Everything</div>
+                    <div class="surprise-text">
+                        My love for you grows stronger every single day. 
+                        You're not just my girlfriend, you're my best friend, 
+                        my confidant, my home.
+                    </div>
+                </div>
+                
+                <div class="surprise-card">
+                    <div class="surprise-emoji">⭐</div>
+                    <div class="surprise-title">Forever Begins Now</div>
+                    <div class="surprise-text">
+                        Here's to our past, our present, and most importantly, 
+                        our future together. I can't wait to see what beautiful 
+                        memories we'll create.
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 60px 0;">
+                <div style="font-size: 150px; animation: heartbeat 1.5s infinite;">❤️</div>
+                <p style="font-size: 48px; color: white; text-shadow: 0 0 20px #EC4899;">
+                    I LOVE YOU!
+                </p>
+                <p style="font-size: 36px; color: rgba(255,255,255,0.9); margin-top: 30px;">
+                    Forever and always, my love 💕
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-heart">💕</div>
+            <p>Made with all my love for you</p>
+            <p style="font-size: 20px; margin-top: 20px;">January 24, 2026 - Forever</p>
+            <p style="font-size: 18px; margin-top: 40px;">Every day with you is the best day of my life</p>
+        </div>
+    </div>
+
+    <!-- Lightbox for images -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-nav">
+            <button class="lightbox-prev" onclick="changeImage(-1)">❮</button>
+            <button class="lightbox-next" onclick="changeImage(1)">❯</button>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts generator
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        setInterval(createFloatingHeart, 300);
+
+        function createHeartExplosion() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createFloatingHeart, i * 50);
+            }
+        }
+
+        // Update days together
+        function updateTimeTogether() {
+            const startDate = new Date(2026, 0, 24);
+            const now = new Date();
+            
+            const diffTime = Math.abs(now - startDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+            
+            document.getElementById('daysTogether').textContent = diffDays;
+            document.getElementById('hoursTogether').textContent = diffHours;
+        }
+
+        // Toggle bucket list
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            createHeartExplosion();
+        }
+
+        // Reveal final surprise
+        function revealFinalSurprise() {
+            const surprise = document.getElementById('finalSurprise');
+            surprise.classList.toggle('show');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createFloatingHeart, i * 20);
+            }
+            
+            if (surprise.classList.contains('show')) {
+                setTimeout(() => {
+                    surprise.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        }
+
+        // Lightbox functions with your images
+        // Lightbox functions with your images - NEUE ZUORDNUNG
+let currentImageIndex = 0;
+const images = [
+    { src: 'image.jpg', title: 'Our First Photo Together' },
+    { src: 'image (4).jpg', title: 'Cute Selfie' },
+    { src: 'image (2).jpg', title: 'Romantic Times' },
+    { src: 'image (3).jpg', title: 'Date Night' },
+    { src: 'image (1).jpg', title: 'Funny Moments' },
+    { src: 'image (5).jpg', title: 'Our Adventures' },
+    { src: 'image (6).jpg', title: 'Celebrations' },
+    { src: 'image (7).jpg', title: 'Recent Moments' }
+];
+
+        function openImage(src, title) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            
+            currentImageIndex = images.findIndex(img => img.src === src);
+            
+            lightboxImg.src = src;
+            caption.innerHTML = title + ' 💕';
+            lightbox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            createHeartExplosion();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            if (currentImageIndex < 0) {
+                currentImageIndex = images.length - 1;
+            } else if (currentImageIndex >= images.length) {
+                currentImageIndex = 0;
+            }
+            
+            const lightboxImg = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            
+            lightboxImg.src = images[currentImageIndex].src;
+            caption.innerHTML = images[currentImageIndex].title + ' 💕';
+            
+            lightboxImg.style.animation = 'none';
+            setTimeout(() => {
+                lightboxImg.style.animation = 'zoom 0.3s';
+            }, 10);
+            
+            createHeartExplosion();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.style.display === 'block') {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowLeft') {
+                    changeImage(-1);
+                } else if (e.key === 'ArrowRight') {
+                    changeImage(1);
+                }
+            }
+        });
+
+        // Prevent closing when clicking on image
+        document.getElementById('lightbox-img').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Initialize
+        updateTimeTogether();
+        setInterval(updateTimeTogether, 60000);
+    </script>
+</body>
+</html>
